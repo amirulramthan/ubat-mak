@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dexamethasone 4mg — Jadual Ubat</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2A6049" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Ubat Mak" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+</head>
+<body>
+
+  <div class="page">
+
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-pill">💊 Jadual Ubat</div>
+        <h1>Dexamethasone <span class="dose-label">4mg</span></h1>
+        <p class="tagline">Selepas Makan &nbsp;·&nbsp; Pantau setiap dos dengan teliti</p>
+      </div>
+    </header>
+
+    <div class="alarm-strip" id="alarm-strip">
+      <div class="alarm-left">
+        <span class="bell-icon">🔔</span>
+        <div class="alarm-text">
+          <span class="alarm-title">Peringatan Dos</span>
+          <span class="alarm-sub" id="next-dose-text">Klik untuk aktifkan notifikasi</span>
+        </div>
+      </div>
+      <button class="alarm-toggle" id="alarm-btn" onclick="toggleAlarm()">
+        <span id="alarm-btn-label">Aktifkan</span>
+      </button>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-meta">
+        <span>Kemajuan keseluruhan</span>
+        <span id="progress-text">0 / 0 dos</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <main class="cycles" id="cycles-container">
+      <!-- rendered by JS -->
+    </main>
+
+    <!-- ── Rutin Harian Mak ─────────────────────────── -->
+    <section class="rutin-section">
+      <div class="section-divider">
+        <span>Rutin Ubat Harian Mak</span>
+      </div>
+
+      <!-- 10 Pagi -->
+      <div class="rutin-block">
+        <div class="rutin-time-head">
+          <span class="rutin-time-icon">🌤</span>
+          <span class="rutin-time-label">10 Pagi</span>
+          <span class="rutin-time-note">Selepas Makan</span>
+        </div>
+        <div class="rutin-list">
+          <div class="rutin-row">
+            <div class="rutin-drug">Sodium Valproate <span class="rutin-strength">200mg tablet</span></div>
+            <div class="rutin-qty">1 biji</div>
+            <button class="check-btn" id="r-pagi-sv" onclick="toggleRutin('r-pagi-sv')" aria-label="Tandakan Sodium Valproate pagi">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+          <div class="rutin-row">
+            <div class="rutin-drug">Metformin HCl <span class="rutin-strength">500mg tablet</span></div>
+            <div class="rutin-qty">2 biji</div>
+            <button class="check-btn" id="r-pagi-met" onclick="toggleRutin('r-pagi-met')" aria-label="Tandakan Metformin pagi">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pagi Sebelum Makan -->
+      <div class="rutin-block">
+        <div class="rutin-time-head">
+          <span class="rutin-time-icon">🌅</span>
+          <span class="rutin-time-label">Pagi</span>
+          <span class="rutin-time-note rutin-before">Sebelum Makan</span>
+        </div>
+        <div class="rutin-list">
+          <div class="rutin-row">
+            <div class="rutin-drug">Perindopril <span class="rutin-strength">4mg tablet</span></div>
+            <div class="rutin-qty">1 biji</div>
+            <button class="check-btn" id="r-pagi-per" onclick="toggleRutin('r-pagi-per')" aria-label="Tandakan Perindopril pagi">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 Malam -->
+      <div class="rutin-block">
+        <div class="rutin-time-head">
+          <span class="rutin-time-icon">🌙</span>
+          <span class="rutin-time-label">10 Malam</span>
+          <span class="rutin-time-note">Selepas Makan</span>
+        </div>
+        <div class="rutin-list">
+          <div class="rutin-row">
+            <div class="rutin-drug">Sodium Valproate <span class="rutin-strength">200mg tablet</span></div>
+            <div class="rutin-qty">1 biji</div>
+            <button class="check-btn" id="r-mlm-sv" onclick="toggleRutin('r-mlm-sv')" aria-label="Tandakan Sodium Valproate malam">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+          <div class="rutin-row">
+            <div class="rutin-drug">Metformin HCl <span class="rutin-strength">500mg tablet</span></div>
+            <div class="rutin-qty">2 biji</div>
+            <button class="check-btn" id="r-mlm-met" onclick="toggleRutin('r-mlm-met')" aria-label="Tandakan Metformin malam">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+          <div class="rutin-row">
+            <div class="rutin-drug">Atorvastatin <span class="rutin-strength">40mg tablet</span></div>
+            <div class="rutin-qty">1 biji</div>
+            <button class="check-btn" id="r-mlm-ato" onclick="toggleRutin('r-mlm-ato')" aria-label="Tandakan Atorvastatin malam">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+          <div class="rutin-row">
+            <div class="rutin-drug">Amlodipine <span class="rutin-strength">10mg tablet</span></div>
+            <div class="rutin-qty">1 biji</div>
+            <button class="check-btn" id="r-mlm-aml" onclick="toggleRutin('r-mlm-aml')" aria-label="Tandakan Amlodipine malam">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+          <div class="rutin-row">
+            <div class="rutin-drug">Diabylyn-N (NPH) <span class="rutin-strength">Insulin Penfill</span></div>
+            <div class="rutin-qty rutin-insulin">20 unit</div>
+            <button class="check-btn" id="r-mlm-ins" onclick="toggleRutin('r-mlm-ins')" aria-label="Tandakan Insulin malam">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Insugen-R 3x sehari -->
+      <div class="rutin-block rutin-insulin-block">
+        <div class="rutin-time-head">
+          <span class="rutin-time-icon">💉</span>
+          <span class="rutin-time-label">3x Sehari</span>
+          <span class="rutin-time-note rutin-before">30 Min Sebelum Makan</span>
+        </div>
+        <div class="rutin-list">
+          <div class="rutin-row">
+            <div class="rutin-drug">Insugen-R 100 IU/ml <span class="rutin-strength">Penfill</span></div>
+            <div class="rutin-qty rutin-insulin">10 unit</div>
+            <div class="insulin-checks">
+              <button class="check-btn" id="r-ins-pagi" onclick="toggleRutin('r-ins-pagi')" aria-label="Insugen-R pagi" title="Pagi">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button class="check-btn" id="r-ins-tengah" onclick="toggleRutin('r-ins-tengah')" aria-label="Insugen-R tengah hari" title="Tengahari">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button class="check-btn" id="r-ins-petang" onclick="toggleRutin('r-ins-petang')" aria-label="Insugen-R petang" title="Petang">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="insulin-labels">
+            <span></span><span>Pagi</span><span>Tengahari</span><span>Petang</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <footer class="site-footer">
+      <div class="reset-row">
+        <button class="reset-btn reset-dex" onclick="resetDex()">↺ Reset Dexamethasone</button>
+        <button class="reset-btn reset-rutin" onclick="resetRutin()">↺ Reset Ubat Rutin Hari Ini</button>
+      </div>
+      <p>Simpan halaman ini sebagai bookmark. Notifikasi memerlukan tab ini terbuka.</p>
+    </footer>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/ubat-mak/sw.js');
+    }
+  </script>
+</body>
+</html>
